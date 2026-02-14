@@ -19,7 +19,7 @@ Proyek ini menggunakan Entity Framework Core. Untuk membuat file database (`todo
 
 1. Buka terminal atau command prompt.
 2. Arahkan direktori ke dalam folder proyek utama bernama `TodoListApi`.
-3. Jika belum memiliki EF Core CLI tools terinstal, jalankan perintah berikut: `dotnet tool install --global dotnet-ef`.
+3. Jika belum memiliki EF Core CLI tools terinstal, jalankan perintah berikut: `dotnet tool install --global dotnet-ef --version 8.*` (Pastikan menginstal EF Core CLI tools dengan versi 8 agar kompatibel dengan .NET 8)
 4. Jalankan perintah berikut untuk men-generate database: `dotnet ef database update`.
 
 _Jika berhasil, file todo.db akan secara otomatis terbuat di dalam folder utama proyek_
