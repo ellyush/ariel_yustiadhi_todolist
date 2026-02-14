@@ -16,12 +16,14 @@ namespace TodoListApi.Controllers
             _context = context;
         }
 
+        // GET All: mengambil semua data todo
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Todo>>> GetTodos()
         {
             return await _context.Todos.ToListAsync();
         }
 
+        // GET by ID: mengambil data todo berdasarkan ID
         [HttpGet("{id}")]
         public async Task<ActionResult<Todo>> GetTodo(Guid id)
         {
@@ -33,6 +35,7 @@ namespace TodoListApi.Controllers
             return todo;
         }
 
+        // POST: membuat data todo baru
         [HttpPost]
         public async Task<ActionResult<Todo>> PostTodo(Todo todo)
         {
@@ -47,6 +50,7 @@ namespace TodoListApi.Controllers
             return CreatedAtAction(nameof(GetTodo), new { id = todo.Id }, todo);
         }
 
+        // PUT: memperbarui status todo menjadi selesai (IsCompleted = true)
         [HttpPut("{id}/complete")]
         public async Task<IActionResult> UpdateTodo(Guid id)
         {
@@ -61,6 +65,7 @@ namespace TodoListApi.Controllers
             return NoContent();
         }
 
+        // DELETE: menghapus data todo berdasarkan ID
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteTodo(Guid id)
         {
